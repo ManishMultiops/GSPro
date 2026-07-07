@@ -1,65 +1,115 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import Introduction from "@/components/Introduction";
+import Services from "@/components/Services";
+import FeaturedProjects from "@/components/FeaturedProjects";
+import EquipmentShowcase from "@/components/EquipmentShowcase";
+import WhyGS from "@/components/WhyGS";
+import ProcessTimeline from "@/components/ProcessTimeline";
+import Stats from "@/components/Stats";
+import Gallery from "@/components/Gallery";
+import Testimonials from "@/components/Testimonials";
+import Footer from "@/components/Footer";
+import QuoteModal from "@/components/QuoteModal";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { ArrowRight, Phone, MessageSquare } from "lucide-react";
 
 export default function Home() {
+  const [isQuoteOpen, setIsQuoteOpen] = useState(false);
+
+  const handleOpenQuote = () => setIsQuoteOpen(true);
+  const handleCloseQuote = () => setIsQuoteOpen(false);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="relative min-h-screen bg-white">
+      {/* Navigation */}
+      <Navbar onRequestQuote={handleOpenQuote} />
+
+      {/* Hero Section */}
+      <Hero onRequestQuote={handleOpenQuote} />
+
+      {/* Stats Section (Atmospheric Numbers) */}
+      <Stats />
+
+      {/* Company Introduction */}
+      <Introduction />
+
+      {/* Services Showcase */}
+      <Services />
+
+      {/* Featured Projects */}
+      <FeaturedProjects />
+
+      {/* Production Equipment Capabilities */}
+      <EquipmentShowcase />
+
+      {/* Why Choose GS Professional */}
+      <WhyGS />
+
+      {/* Process Timeline */}
+      <ProcessTimeline />
+
+      {/* Cinematic Masonry Gallery */}
+      <Gallery />
+
+      {/* Testimonials */}
+      <Testimonials />
+
+      {/* Final Action CTA Section */}
+      <section className="relative py-24 md:py-36 bg-black text-white overflow-hidden border-t border-white/5">
+        <div className="absolute inset-0 opacity-30">
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#0B3D91]/20 rounded-full filter blur-[150px] pointer-events-none" />
+        </div>
+
+        <div className="max-w-5xl mx-auto px-6 text-center relative z-10">
+          <span className="font-display text-xs font-bold uppercase tracking-widest text-[#D4AF37] mb-6 block">
+            WORK WITH US
+          </span>
+          <h2 className="font-display text-4xl sm:text-5xl md:text-7xl font-black tracking-tight leading-none mb-8">
+            Let&apos;s Build Something <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-[#D4AF37]">
+              Extraordinary Together.
+            </span>
+          </h2>
+          <p className="text-white/60 font-light text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-12">
+            From heavy infrastructure staging and stadium line arrays to elite destination weddings. Partner with Manish Kumar and the GS Professional crew for flawless execution.
           </p>
+
+          <div className="flex flex-col sm:flex-row gap-5 justify-center items-center">
+            <button
+              onClick={handleOpenQuote}
+              className="w-full sm:w-auto rounded-full bg-[#D4AF37] hover:bg-[#C5A030] text-[#031435] font-display text-sm font-bold uppercase tracking-wider px-8 py-4 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-xl shadow-[#D4AF37]/10 hover:shadow-[#D4AF37]/20"
+            >
+              Request custom proposal
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <a
+              href="tel:+917905427739"
+              className="w-full sm:w-auto rounded-full border border-white/20 bg-white/5 hover:bg-white/10 hover:border-white/40 text-white font-display text-sm font-bold uppercase tracking-wider px-8 py-4 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Phone className="h-4 w-4" />
+              Call +91 7905427739
+            </a>
+          </div>
+
+          <div className="mt-12 flex justify-center gap-6 text-white/40 text-xs">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>Booking open for 2026 / 2027 season</span>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
+
+      {/* Footer */}
+      <Footer onRequestQuote={handleOpenQuote} />
+
+      {/* Floating Action Triggers */}
+      <WhatsAppButton />
+      <QuoteModal isOpen={isQuoteOpen} onClose={handleCloseQuote} />
     </div>
   );
 }
